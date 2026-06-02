@@ -25,12 +25,12 @@ export default function TodoItem(props: Props) {
   const { data, className, ...rest } = props;
 
   return (
-    <motion.li initial={{ opacity: 0, x: 4 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 4 }} className={cn("flex gap-4 p-4 bg-white border-b border-gray-300 last:border-none first:rounded-tl-lg first:rounded-tr-lg last:rounded-bl-lg last:rounded-br-lg", className)} {...rest}>
-      <Button onClick={() => toggleTodoState(data.id)} className={cn("rounded-full w-6 h-6 grid place-items-center border border-gray-200", data.checked && "bg-linear-45 from-blue-400 to-purple-500 border-transparent")}>
+    <motion.li initial={{ opacity: 0, height: 0, filter: "blur(10px)" }} animate={{ opacity: 1, height: 57, filter: "blur(0px)" }} exit={{ opacity: 0, height: 0, filter: "blur(10px)" }} className={cn("flex items-center gap-4 px-4 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 first:rounded-t-lg", className)} {...rest}>
+      <Button onClick={() => toggleTodoState(data.id)} className={cn("rounded-full w-6 h-6 grid place-items-center border border-gray-200 dark:border-gray-600", data.checked && "bg-linear-45 from-blue-300 to-purple-500 border-transparent")}>
         <img src={checkIcon} alt="" aria-hidden="true" className={cn("w-3 h-3 hidden", data.checked && "block")} />
       </Button>
 
-      <p className={cn("text-gray-600 text-base line-clamp-1", data.checked && "opacity-30 line-through")}>{data.text}</p>
+      <p className={cn("text-gray-600 dark:text-gray-50 text-base line-clamp-1", data.checked && "opacity-30 line-through")}>{data.text}</p>
 
       <Button onClick={() => removeTodo(data.id)} className="rounded-full w-6 h-6 grid place-items-center ml-auto">
         <img src={crossIcon} alt="" aria-hidden="true" className="w-3 h-3" />

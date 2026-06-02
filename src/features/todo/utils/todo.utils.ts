@@ -15,3 +15,7 @@ export const getTodoByDisplayMode = (todos: Todo[], mode: DisplayMode) => {
   else if (mode === "unchecked") return todos.filter((todo) => !todo.checked);
   else return todos.filter((todo) => todo.checked);
 };
+
+export const countActiveTodo = (todos: Todo[]) => {
+  return todos.filter((todo) => !todo.checked).length;
+};

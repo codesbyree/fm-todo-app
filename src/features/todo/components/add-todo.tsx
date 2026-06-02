@@ -18,11 +18,11 @@ export default function AddTodo() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 py-4">
+    <form onSubmit={handleSubmit} className="p-6 py-4 lg:px-0 lg:max-w-xl lg:w-full lg:mx-auto">
       <label htmlFor="todo-text" className="sr-only" aria-hidden="true">
         What do you want to do?
       </label>
-      <input id="todo-text" onChange={handleChange} value={text} className="w-full bg-white rounded-md text-gray-950 p-4" placeholder="Create a new todo.." />
+      <input id="todo-text" onChange={handleChange} value={text} className="w-full bg-white dark:bg-gray-800 dark:placeholder-gray-500 dark:text-gray-50 rounded-md text-gray-950 p-4" placeholder="Create a new todo.." />
     </form>
   );
 }

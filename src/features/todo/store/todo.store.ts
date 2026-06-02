@@ -8,6 +8,7 @@ interface Store {
   todos: Todo[];
   addTodo: (payload: TodoPayload) => void;
   removeTodo: (id: string) => void;
+  clearCompleted: () => void;
   toggleTodoState: (id: string) => void;
   displayMode: DisplayMode;
   setDisplayMode: (mode: DisplayMode) => void;
@@ -32,8 +33,11 @@ export const useTodoStore = create<Store>()(
         set({ todos: [...newState] });
       },
       removeTodo: (id: string) => {
-        const currentState = get().todos;
-        const newState = currentState.filter((todo) => todo.id !== id);
+        const newState = get().todos.filter((todo) => todo.id !== id);
+        set({ todos: [...newState] });
+      },
+      clearCompleted: () => {
+        const newState = get().todos.filter((todo) => !todo.checked);
         set({ todos: [...newState] });
       },
       setDisplayMode: (mode: DisplayMode) => set({ displayMode: mode }),
