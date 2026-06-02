@@ -1,0 +1,50 @@
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+
+import { createNewTodo } from "../utils/todo.utils";
+import type { Todo, DisplayMode, TodoPayload } from "../types/todo.types";
+
+interface Store {
+  todos: Todo[];
+  addTodo: (payload: TodoPayload) => void;
+  removeTodo: (id: string) => void;
+  toggleTodoState: (id: string) => void;
+  displayMode: DisplayMode;
+  setDisplayMode: (mode: DisplayMode) => void;
+}
+
+export const useTodoStore = create<Store>()(
+  persist(
+    (set, get) => ({
+      todos: [],
+      displayMode: "all",
+      addTodo: (todo: TodoPayload) => {
+        const newTodo = createNewTodo(todo);
+        set({ todos: [newTodo, ...get().todos] });
+      },
+      toggleTodoState: (id: string) => {
+        const currentState = get().todos;
+        const newState = currentState.map((todo) => {
+          if (todo.id === id) return { ...todo, checked: !todo.checked };
+          return todo;
+        });
+
+        set({ todos: [...newState] });
+      },
+      removeTodo: (id: string) => {
+        const currentState = get().todos;
+        const newState = currentState.filter((todo) => todo.id !== id);
+        set({ todos: [...newState] });
+      },
+      setDisplayMode: (mode: DisplayMode) => set({ displayMode: mode }),
+    }),
+    {
+      name: "todo-store",
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        todos: state.todos,
+        displayMode: state.displayMode,
+      }),
+    },
+  ),
+);

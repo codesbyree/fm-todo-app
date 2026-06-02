@@ -1,0 +1,13 @@
+{
+  "inlay_hints": {
+    "show_background": false
+  },
+  "indent_guides": {
+    "background_coloring": "indent_aware",
+    "coloring": "fixed"
+  },
+  "preferred_line_length": 400,
+  "tab_size": 2,
+  "show_edit_predictions": false,
+  "disable_ai": true
+}
