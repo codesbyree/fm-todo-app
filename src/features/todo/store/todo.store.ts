@@ -7,6 +7,7 @@ import type { Todo, DisplayMode, TodoPayload } from "../types/todo.types";
 interface Store {
   todos: Todo[];
   addTodo: (payload: TodoPayload) => void;
+  addTodos: (payload: Todo[]) => void;
   removeTodo: (id: string) => void;
   clearCompleted: () => void;
   toggleTodoState: (id: string) => void;
@@ -19,6 +20,9 @@ export const useTodoStore = create<Store>()(
     (set, get) => ({
       todos: [],
       displayMode: "all",
+      addTodos: (todos: Todo[]) => {
+        set({ todos: [...todos] });
+      },
       addTodo: (todo: TodoPayload) => {
         const newTodo = createNewTodo(todo);
         set({ todos: [newTodo, ...get().todos] });

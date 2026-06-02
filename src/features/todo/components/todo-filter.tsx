@@ -28,7 +28,7 @@ export default function TodoFilter() {
         ))}
       </div>
 
-      <p className="font-bold text-gray-400 dark:text-gray-600 text-center">Drag and drop to reorder list</p>
+      <p className="font-semibold text-gray-400 dark:text-gray-600 text-center">Drag and drop to reorder list</p>
     </section>
   );
 }
